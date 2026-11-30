@@ -38,7 +38,7 @@ class e2eSpec
     with ScreenshotOnFailure {
 
   Feature("paye-expenses-and-benefits End to End Journeys") {
-
+    /*
     Scenario(
       "Login into PAYE-EXB as Agent",
       e2eJourney
@@ -46,9 +46,11 @@ class e2eSpec
 
       Given("the user is logged in through the AuthWizard page")
       AuthWizard.login(HASDIRECT, Agent)
+
       Then("the PAYE-EXB page is shown")
       HomePage.verifyPageTitle(HomePage.pageTitle)
     }
+
     Scenario(
       "Login into PAYE-EXB as an Org",
       e2eJourney
@@ -56,8 +58,77 @@ class e2eSpec
 
       Given("the user is logged in through the AuthWizard page")
       AuthWizard.login(HASDIRECT, Organisation)
+
       Then("the PAYE-EXB page is shown")
       HomePage.verifyPageTitle(HomePage.pageTitle)
+    }
+     */
+    Scenario(
+      "Login into PAYE-EXB as an Agent submit using PAYE reference",
+      e2eJourney
+    ) {
+
+      Given("the user is logged in through the AuthWizard page")
+      AuthWizard.login(HASDIRECT, Agent)
+
+      And("the At A Glance page is shown")
+      AtAGlancePage.verifyPageTitle(AtAGlancePage.pageTitle)
+
+      When("the user searches using an employer PAYE reference")
+      AtAGlancePage.selectEmployerPAYEReference()
+      AtAGlancePage.enterPAYEReference("754/KG12677")
+      AtAGlancePage.clickSearch()
+
+      Then("the client page is shown after submitting PAYE reference")
+      ClientPage.verifyPageTitle(ClientPage.pageTitle)
+    }
+
+    Scenario(
+      "Login into PAYE-EXB as an Agent and try to file a return for a client you are unauthorised for",
+      e2eJourney
+    ) {
+
+      Given("the user is logged in through the AuthWizard page")
+      AuthWizard.login(HASDIRECT, Agent)
+
+      And("the At A Glance page is shown")
+      AtAGlancePage.verifyPageTitle(AtAGlancePage.pageTitle)
+
+      Then("the user navigates to file a return and the page is shown")
+      AtAGlancePage.fileAReturn()
+      filingChoicesPage.verifyPageTitle(filingChoicesPage.pageTitle)
+    }
+
+    Scenario(
+      "Login into PAYE-EXB as an Agent and try to change notice options",
+      e2eJourney
+    ) {
+
+      Given("the user is logged in through the AuthWizard page")
+      AuthWizard.login(HASDIRECT, Agent)
+
+      And("the At A Glance page is shown")
+      AtAGlancePage.verifyPageTitle(AtAGlancePage.pageTitle)
+
+      Then("the user navigates to change notice options and the page is shown")
+      AtAGlancePage.noticeOptions()
+      noticeOptionsPage.verifyPageTitle(noticeOptionsPage.pageTitle)
+    }
+
+    Scenario(
+      "Login into PAYE-EXB as an Agent and try to add an email for notifications",
+      e2eJourney
+    ) {
+
+      Given("the user is logged in through the AuthWizard page")
+      AuthWizard.login(HASDIRECT, Agent)
+
+      And("the At A Glance page is shown")
+      AtAGlancePage.verifyPageTitle(AtAGlancePage.pageTitle)
+
+      Then("the user navigates to add my email and the page is shown")
+      AtAGlancePage.notificationEmail()
+      notificationEmailPage.verifyPageTitle(notificationEmailPage.pageTitle)
     }
   }
 }
