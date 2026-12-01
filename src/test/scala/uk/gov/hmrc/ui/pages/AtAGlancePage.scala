@@ -28,27 +28,21 @@ object AtAGlancePage extends BasePage {
   override def pageTitle: String =
     "Your PAYE clients - pay-as-you-earn-expenses-benefits-frontend - GOV.UK"
 
-  def selectEmployerPAYEReference(): Unit = {
+  def selectEmployerPAYEReference(): Unit =
     driver.findElement(By.id("searchType-2")).click()
-  }
 
-  def enterPAYEReference(payeReference: String): Unit = {
+  def enterPAYEReference(payeReference: String): Unit =
     driver.findElement(By.id("searchValue")).sendKeys(payeReference)
-  }
 
-  def fileAReturn(): Unit = {
+  def fileAReturn(): Unit =
     driver.findElement(By.id("file-a-return")).click()
-  }
 
-  def noticeOptions(): Unit = {
+  def noticeOptions(): Unit =
     driver.findElement(By.id("notice-options")).click()
-  }
 
-  def notificationEmail(): Unit = {
+  def notificationEmail(): Unit =
     driver.findElement(By.id("notification-email")).click()
-  }
 
-  def clickSearch(): Unit = {
+  def clickSearch(): Unit =
     driver.findElement(By.cssSelector("button.govuk-button--secondary")).click()
-  }
 }
