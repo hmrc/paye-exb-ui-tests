@@ -26,6 +26,11 @@ object noticeOptionsPage extends BasePage {
   def pageUrlNoVendor: String = "http://localhost:20113/paye-expenses-and-benefits/agent/notice-options"
 
   override def pageTitle: String =
-    "Notice options - pay-as-you-earn-expenses-benefits-frontend - GOV.UK"
+    "AG2 placeholder - pay-as-you-earn-expenses-benefits-frontend - GOV.UK"
 
+  def selectApplyChangesToAllClients(): Unit =
+    driver.findElement(By.id("value_0")).click()
+
+  def btnContinue(): Unit =
+    click(By.cssSelector("button.govuk-button[type='submit']"))
 }

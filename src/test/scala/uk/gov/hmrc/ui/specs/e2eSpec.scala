@@ -110,9 +110,15 @@ class e2eSpec
       And("the At A Glance page is shown")
       AtAGlancePage.verifyPageTitle(AtAGlancePage.pageTitle)
 
-      Then("the user navigates to change notice options and the page is shown")
+      And("the user navigates to change notice options and the page is shown")
       AtAGlancePage.noticeOptions()
       noticeOptionsPage.verifyPageTitle(noticeOptionsPage.pageTitle)
+
+      Then(
+        "the user confirms they want to change notice options to all clients and clicks continue, the [tbc] page is shown"
+      )
+      noticeOptionsPage.selectApplyChangesToAllClients()
+      noticeOptionsPage.btnContinue()
     }
 
     Scenario(
