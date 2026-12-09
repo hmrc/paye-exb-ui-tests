@@ -63,6 +63,7 @@ class e2eSpec
       HomePage.verifyPageTitle(HomePage.pageTitle)
     }
      */
+
     Scenario(
       "Login into PAYE-EXB as an Agent submit using PAYE reference",
       e2eJourney
@@ -114,11 +115,17 @@ class e2eSpec
       AtAGlancePage.noticeOptions()
       noticeOptionsPage.verifyPageTitle(noticeOptionsPage.pageTitle)
 
-      Then(
-        "the user confirms they want to change notice options to all clients and clicks continue, the [tbc] page is shown"
-      )
+      And("the user confirms they want to change notice options to all clients and clicks continue")
       noticeOptionsPage.selectApplyChangesToAllClients()
       noticeOptionsPage.btnContinue()
+
+      Then("the notice options change page is shown and an option is selected and submit is clicked")
+      noticeOptionsChangePage.verifyPageTitle(noticeOptionsChangePage.pageTitle)
+      noticeOptionsChangePage.selectP6BByPost()
+      noticeOptionsChangePage.selectP6Online()
+      noticeOptionsChangePage.selectP9ByPost()
+      noticeOptionsChangePage.selectSL1SL2NoChange()
+      noticeOptionsChangePage.btnContinue()
     }
 
     Scenario(
