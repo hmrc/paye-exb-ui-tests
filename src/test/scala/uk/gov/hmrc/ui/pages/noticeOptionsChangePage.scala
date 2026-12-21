@@ -16,8 +16,7 @@
 
 package uk.gov.hmrc.ui.pages
 
-import org.openqa.selenium.interactions.Actions
-import org.openqa.selenium.{By, WebElement}
+import org.openqa.selenium.By
 import uk.gov.hmrc.ui.pages.BasePage
 
 object noticeOptionsChangePage extends BasePage {
