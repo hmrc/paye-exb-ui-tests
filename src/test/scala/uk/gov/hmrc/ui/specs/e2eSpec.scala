@@ -101,7 +101,7 @@ class e2eSpec
     }
 
     Scenario(
-      "Login into PAYE-EXB as an Agent and try to change notice options",
+      "Login into PAYE-EXB as an Agent and try to change notice options and check answers",
       e2eJourney
     ) {
 
@@ -126,6 +126,13 @@ class e2eSpec
       noticeOptionsChangePage.selectP9ByPost()
       noticeOptionsChangePage.selectSL1SL2NoChange()
       noticeOptionsChangePage.btnContinue()
+
+      And("the user checks and confirms the options selected")
+      noticeOptionsCheckAnswersPage.verifyPageTitle(noticeOptionsCheckAnswersPage.pageTitle)
+      noticeOptionsCheckAnswersPage.checkClientAnswers()
+      noticeOptionsChangePage.selectP6BOnline()
+      noticeOptionsChangePage.btnContinue()
+      noticeOptionsCheckAnswersPage.btnConfirmChange()
     }
 
     Scenario(
